@@ -1,3 +1,4 @@
+#    Nos apoyamos en el uso de la IA para las funciones leer archivo y guardar archivo, ya que se desconoce como realizar estas funciones 
 import os
 # se importa la librería os para poder usar la función isfile que verifica si un archivo existe o no.
 def leer_archivo(ruta: str):
