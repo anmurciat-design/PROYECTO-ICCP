@@ -1,1 +1,145 @@
+# 1. Frecuencia de palabras.
+# 2. Deteccion de palindromos.
+# 3. Busqueda de anagramas.
+# 4. Busqueda de posiciones.
+def normalizar(palabra):
+    palabra = palabra.lower()
+    vocales_con_tilde = "áéíóúü"
+    vocales_sin_tilde = "aeiouu"
+    resultado = ""
+    for letra in palabra:
+        if letra in vocales_con_tilde:
+            posicion = vocales_con_tilde.index(letra)
+            resultado += vocales_sin_tilde[posicion]
+        else:
+            resultado += letra
+    return resultado
+# FUNCION 2: EXTRAER PALABRAS
 
+# Separa el texto en palabras y elimina signos de puntuacion y espacios.
+# Devuelve una lista con todas las palabras.
+def extraer_palabras(texto):
+    palabras = []
+    palabra = ""
+
+    for caracter in texto:
+        if caracter.isalpha():
+            palabra += caracter
+        else:
+            if palabra != "":
+                palabras.append(palabra)
+                palabra = ""
+    # Agrega la ultima palabra si existe.
+    if palabra != "":
+        palabras.append(palabra)
+    return palabras
+# FUNCION 3: FRECUENCIA DE PALABRAS     (código con IA)
+
+# Cuenta cuantas veces aparece cada palabra.
+# Utiliza un diccionario donde:
+# - La clave es la palabra.
+# - El valor es su cantidad de apariciones.
+def frecuencia_palabras(texto):
+    palabras = extraer_palabras(texto)
+    frecuencias = {}
+  
+    for palabra in palabras:
+        palabra = normalizar(palabra)
+        if palabra in frecuencias:
+            frecuencias[palabra] += 1
+        else:
+            frecuencias[palabra] = 1
+    return frecuencias
+# FUNCION 4: DETECCION DE PALINDROMOS
+# Comprueba si una palabra se lee igual de izquierda a derecha y de derecha a izquierda.
+def es_palindromo(palabra):
+    palabra = normalizar(palabra)
+    inversa = palabra[::-1]
+    return len(palabra) > 1 and palabra == inversa
+
+
+
+# FUNCION 5: ENCONTRAR PALINDROMOS
+
+# Recorre todas las palabras del texto.
+# Identifica los palindromos y evita repetirlos en la lista de resultados.
+def encontrar_palindromos(texto):
+    palabras = extraer_palabras(texto)
+    palindromos = []
+
+    for palabra in palabras:
+        palabra = normalizar(palabra)
+        if es_palindromo(palabra):
+            if palabra not in palindromos:
+                palindromos.append(palabra)
+    return palindromos
+
+# FUNCION 6: COMPROBAR ANAGRAMAS
+
+# Comprueba si dos palabras contienen exactamente las mismas letras y la misma cantidad de cada una.
+# Utiliza un diccionario para contar las letras (codigo con IA)
+def son_anagramas(palabra1, palabra2):
+
+    palabra1 = normalizar(palabra1)
+    palabra2 = normalizar(palabra2)
+
+    # Si tienen diferente longitud, no son anagramas.
+    if len(palabra1) != len(palabra2):
+        return False
+
+    # Una palabra no se considera anagrama de si misma.
+    if palabra1 == palabra2:
+        return False
+
+    letras = {}
+
+    # Cuenta las letras de la primera palabra.
+    for letra in palabra1:
+        if letra in letras:
+            letras[letra] += 1
+        else:
+            letras[letra] = 1
+
+    # Compara las letras de la segunda palabra.
+    for letra in palabra2:
+        if letra not in letras:
+            return False
+        letras[letra] -= 1
+        if letras[letra] < 0:
+            return False
+    return True
+# FUNCION 7: BUSCAR ANAGRAMAS
+
+# Recibe una palabra introducida por el usuario y busca sus anagramas dentro del texto.
+# Devuelve una lista sin resultados repetidos.
+def buscar_anagramas(palabra, texto):
+    palabras = extraer_palabras(texto)
+    anagramas = []
+    palabra = normalizar(palabra)
+
+    for candidata in palabras:
+        candidata = normalizar(candidata)
+        if son_anagramas(palabra, candidata):
+            if candidata not in anagramas:
+                anagramas.append(candidata)
+    return anagramas
+# FUNCION 8: BUSQUEDA DE POSICIONES
+
+# Busca todas las apariciones de una palabra dentro del texto
+# Devuelve una lista de tuplas: (numero de palabra, posicion del caracter).
+# La posicion de palabra comienza en 1.
+# La posicion del caracter comienza en 0.
+def buscar_posiciones(palabra, texto):
+    palabra = normalizar(palabra)
+    palabras = extraer_palabras(texto)
+    posiciones = []
+    posicion_caracter = 0
+
+    for numero, candidata in enumerate(palabras, start=1):
+        posicion = texto.lower().find(
+            candidata.lower(), posicion_caracter)
+        if normalizar(candidata) == palabra:
+            posiciones.append((numero, posicion))
+        posicion_caracter = posicion + len(candidata)
+    return posiciones
+  
