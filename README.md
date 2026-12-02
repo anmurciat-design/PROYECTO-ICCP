@@ -15,6 +15,11 @@ El programa cuenta con un menú interactivo que permite ejecutar las siguientes 
 * **Extracción de números:** identifica y lista las secuencias numéricas presentes en el archivo.
 * **Guardado de resultados:** permite exportar el texto modificado a un nuevo archivo `.txt` tras aplicar transformaciones.
 
-  [https://github.com/anmurciat-design/PROYECTO-ICCP.git](https://github.com/anmurciat-design/PROYECTO-ICCP.git)
+├── main.py             # Punto de entrada y menú interactivo en consola
+├── analisis.py         # Funciones de análisis de texto, frecuencias, palíndromos, anagramas y estadísticas
+├── transformacion.py   # Funciones de cifrado César y reemplazo de palabras
+├── utilidades.py       # Lectura/escritura de archivos .txt en UTF-8 y limpieza de texto
+├── texto_prueba.txt    # Archivo de texto de ejemplo para pruebas
+└── README.md           # Documentación del repositorio
 
 
