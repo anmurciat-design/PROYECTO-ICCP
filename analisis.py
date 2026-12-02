@@ -1,7 +1,14 @@
-# 1. Frecuencia de palabras.
-# 2. Deteccion de palindromos.
-# 3. Busqueda de anagramas.
-# 4. Busqueda de posiciones.
+# 1. Normalizacion de palabras.
+# 2. Extraccion de palabras.
+# 3. Frecuencia de palabras.
+# 4. Deteccion de palindromos.
+# 5. Busqueda de anagramas.
+# 6. Busqueda de posiciones.
+# 7. Estadisticas de signos de puntuacion.
+# 8. Extraccion de numeros.
+
+# FUNCION 1: NORMALIZAR PALABRAS
+# Convierte las letras a minusculas y elimina tildes.
 def normalizar(palabra):
     palabra = palabra.lower()
     vocales_con_tilde = "áéíóúü"
@@ -14,8 +21,8 @@ def normalizar(palabra):
         else:
             resultado += letra
     return resultado
+    
 # FUNCION 2: EXTRAER PALABRAS
-
 # Separa el texto en palabras y elimina signos de puntuacion y espacios.
 # Devuelve una lista con todas las palabras.
 def extraer_palabras(texto):
@@ -33,8 +40,8 @@ def extraer_palabras(texto):
     if palabra != "":
         palabras.append(palabra)
     return palabras
-# FUNCION 3: FRECUENCIA DE PALABRAS     (código con IA)
-
+    
+# FUNCION 3: FRECUENCIA DE PALABRAS    
 # Cuenta cuantas veces aparece cada palabra.
 # Utiliza un diccionario donde:
 # - La clave es la palabra.
@@ -50,6 +57,7 @@ def frecuencia_palabras(texto):
         else:
             frecuencias[palabra] = 1
     return frecuencias
+    
 # FUNCION 4: DETECCION DE PALINDROMOS
 # Comprueba si una palabra se lee igual de izquierda a derecha y de derecha a izquierda.
 def es_palindromo(palabra):
@@ -57,10 +65,7 @@ def es_palindromo(palabra):
     inversa = palabra[::-1]
     return len(palabra) > 1 and palabra == inversa
 
-
-
 # FUNCION 5: ENCONTRAR PALINDROMOS
-
 # Recorre todas las palabras del texto.
 # Identifica los palindromos y evita repetirlos en la lista de resultados.
 def encontrar_palindromos(texto):
@@ -75,31 +80,25 @@ def encontrar_palindromos(texto):
     return palindromos
 
 # FUNCION 6: COMPROBAR ANAGRAMAS
-
 # Comprueba si dos palabras contienen exactamente las mismas letras y la misma cantidad de cada una.
-# Utiliza un diccionario para contar las letras (codigo con IA)
+# Utiliza un diccionario para contar las letras (codigo con ayuda de IA)
 def son_anagramas(palabra1, palabra2):
-
     palabra1 = normalizar(palabra1)
     palabra2 = normalizar(palabra2)
 
     # Si tienen diferente longitud, no son anagramas.
     if len(palabra1) != len(palabra2):
         return False
-
     # Una palabra no se considera anagrama de si misma.
     if palabra1 == palabra2:
         return False
-
     letras = {}
-
     # Cuenta las letras de la primera palabra.
     for letra in palabra1:
         if letra in letras:
             letras[letra] += 1
         else:
             letras[letra] = 1
-
     # Compara las letras de la segunda palabra.
     for letra in palabra2:
         if letra not in letras:
@@ -108,8 +107,8 @@ def son_anagramas(palabra1, palabra2):
         if letras[letra] < 0:
             return False
     return True
+    
 # FUNCION 7: BUSCAR ANAGRAMAS
-
 # Recibe una palabra introducida por el usuario y busca sus anagramas dentro del texto.
 # Devuelve una lista sin resultados repetidos.
 def buscar_anagramas(palabra, texto):
@@ -123,8 +122,8 @@ def buscar_anagramas(palabra, texto):
             if candidata not in anagramas:
                 anagramas.append(candidata)
     return anagramas
+    
 # FUNCION 8: BUSQUEDA DE POSICIONES
-
 # Busca todas las apariciones de una palabra dentro del texto
 # Devuelve una lista de tuplas: (numero de palabra, posicion del caracter).
 # La posicion de palabra comienza en 1.
@@ -143,6 +142,9 @@ def buscar_posiciones(palabra, texto):
         posicion_caracter = posicion + len(candidata)
     return posiciones
 
+
+# FUNCION 9: ESTADISTICAS DE SIGNOS DE PUNTUACION
+# Cuenta las apariciones de cada signo de puntuacion. Devuelve un diccionario con los signos y sus cantidades: (signo, # de apariciones)
 def estadisticas_puntuacion(texto):
     signos = {",": 0,
         ".": 0,
@@ -163,16 +165,14 @@ def estadisticas_puntuacion(texto):
         "-": 0,
         "_": 0,
         "...": 0}
-
     # Recorre cada caracter del texto.
     for caracter in texto:
         if caracter in signos:
             signos[caracter] += 1
     return signos
 
-
-
-
+# FUNCION 10: EXTRAER NUMEROS
+# Identifica las secuencias de digitos presentes en el texto y las guarda en una lista.
 def extraer_numeros(texto):
     numeros = []
     numero = ""
