@@ -142,4 +142,49 @@ def buscar_posiciones(palabra, texto):
             posiciones.append((numero, posicion))
         posicion_caracter = posicion + len(candidata)
     return posiciones
+
+def estadisticas_puntuacion(texto):
+    signos = {",": 0,
+        ".": 0,
+        ";": 0,
+        ":": 0,
+        "?": 0,
+        "!": 0,
+        "¿": 0,
+        "¡": 0,
+        '"': 0,
+        "'": 0,
+        "(": 0,
+        ")": 0,
+        "[": 0,
+        "]": 0,
+        "{": 0,
+        "}": 0,
+        "-": 0,
+        "_": 0,
+        "...": 0}
+
+    # Recorre cada caracter del texto.
+    for caracter in texto:
+        if caracter in signos:
+            signos[caracter] += 1
+    return signos
+
+
+
+
+def extraer_numeros(texto):
+    numeros = []
+    numero = ""
+    for caracter in texto:
+        if caracter.isdigit():
+            numero += caracter
+        else:
+            if numero != "":
+                numeros.append(numero)
+                numero = ""
+    # Agrega el ultimo numero si existe.
+    if numero != "":
+        numeros.append(numero)
+    return numeros
   
