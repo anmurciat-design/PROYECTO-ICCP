@@ -85,43 +85,53 @@ def encontrar_palindromos(texto):
 def son_anagramas(palabra1, palabra2):
     palabra1 = normalizar(palabra1)
     palabra2 = normalizar(palabra2)
-
-    # Si tienen diferente longitud, no son anagramas.
     if len(palabra1) != len(palabra2):
         return False
-    # Una palabra no se considera anagrama de si misma.
-    if palabra1 == palabra2:
-        return False
-    letras = {}
-    # Cuenta las letras de la primera palabra.
+
+    letras1 = {}
+    letras2 = {}
+
     for letra in palabra1:
-        if letra in letras:
-            letras[letra] += 1
+        if letra in letras1:
+            letras1[letra] += 1
         else:
-            letras[letra] = 1
-    # Compara las letras de la segunda palabra.
+            letras1[letra] = 1
     for letra in palabra2:
-        if letra not in letras:
-            return False
-        letras[letra] -= 1
-        if letras[letra] < 0:
-            return False
-    return True
+        if letra in letras2:
+            letras2[letra] += 1
+        else:
+            letras2[letra] = 1
+    return letras1 == letras2
     
 # FUNCION 7: BUSCAR ANAGRAMAS
 # Recibe una palabra introducida por el usuario y busca sus anagramas dentro del texto.
 # Devuelve una lista sin resultados repetidos.
-def buscar_anagramas(palabra, texto):
+def encontrar_anagramas(texto):
     palabras = extraer_palabras(texto)
-    anagramas = []
-    palabra = normalizar(palabra)
 
-    for candidata in palabras:
-        candidata = normalizar(candidata)
-        if son_anagramas(palabra, candidata):
-            if candidata not in anagramas:
-                anagramas.append(candidata)
-    return anagramas
+    grupos = []
+    utilizadas = []
+
+    for i in range(len(palabras)):
+        if i not in utilizadas:
+
+            grupo = [palabras[i]]
+            utilizadas.append(i)
+
+            for j in range(i + 1, len(palabras)):
+                if j not in utilizadas:
+                    if son_anagramas(palabras[i], palabras[j]):
+                        # Evita agregar palabras repetidas
+                        repetida = False
+                        for palabra in grupo:
+                            if normalizar(palabra) == normalizar(palabras[j]):
+                                repetida = True
+                        if not repetida:
+                            grupo.append(palabras[j])
+                        utilizadas.append(j)
+            if len(grupo) > 1:
+                grupos.append(grupo)
+    return grupos
     
 # FUNCION 8: BUSQUEDA DE POSICIONES
 # Busca todas las apariciones de una palabra dentro del texto
