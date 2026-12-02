@@ -1,8 +1,8 @@
 from utilidades import leer_archivo, guardar_archivo, extraer_palabras
-
+from analisis import frecuencia_palabras,encontrar_palindromos,encontrar_anagramas, buscar_posiciones,estadisticas_puntuacion,extraer_numeros
 from transformacion import cifrado_cesar, reemplazar_palabra
 
-def mostrar_menu() -> None:
+def mostrar_menu():
     print("\n--- PROCESADOR DE TEXTO ---")
     print("1. Frecuencia de palabras")
     print("2. Detectar palíndromos")
@@ -10,11 +10,13 @@ def mostrar_menu() -> None:
     print("4. Buscar posición de una palabra")
     print("5. Aplicar cifrado César")
     print("6. Reemplazar una palabra")
-    print("7. Salir")
+    print("7. Estadísticas de signos de puntuación")
+    print("8. Extraer números")
+    print("9. Salir")
 
 
 def ofrecer_guardado(texto_modificado: str):
-    #Ofrece al usuario la opción de guardar el resultado en un archivo .txt
+    # Ofrece al usuario la opción de guardar el resultado en un archivo .txt
     opcion = input("¿Deseas guardar el resultado en un archivo .txt? (s/n): ").lower()
     if opcion == "s":
         ruta_salida = input("Nombre del archivo de salida (ej. salida.txt): ")
@@ -37,43 +39,48 @@ def main():
 
     while True:
         mostrar_menu()
-        opcion = input("Elige una opción (1-7): ")
+        opcion = input("Elige una opción (1-9): ")
 
         if opcion == "1":
-            frecuencias = calcular_frecuencia(palabras)
+            frecuencias = frecuencia_palabras(texto)
+            ordenadas = sorted(
+                frecuencias.items(), key=lambda par: par[1], reverse=True
+            )
             top = int(input("¿Cuántas palabras más frecuentes deseas ver?: "))
-            for palabra, conteo in frecuencias[:top]:
+            for palabra, conteo in ordenadas[:top]:
                 print(f"- {palabra}: {conteo}")
 
         elif opcion == "2":
-            palindromos = detectar_palindromos(palabras)
+            palindromos = encontrar_palindromos(texto)
             if len(palindromos) > 0:
                 print("Palíndromos encontrados:", palindromos)
             else:
                 print("No se encontraron palíndromos.")
 
         elif opcion == "3":
-            anagramas = detectar_anagramas(palabras)
-            if len(anagramas) > 0:
-                print("Pares de anagramas encontrados:")
-                for par in anagramas:
-                    print(f"- {par[0]} <-> {par[1]}")
+            grupos = encontrar_anagramas(texto)
+            if len(grupos) > 0:
+                print("Grupos de anagramas encontrados:")
+                for grupo in grupos:
+                    print(f"- {' <-> '.join(grupo)}")
             else:
                 print("No se encontraron anagramas.")
 
         elif opcion == "4":
             objetivo = input("Palabra a buscar: ")
-            posiciones = buscar_posiciones(texto, objetivo)
+            posiciones = buscar_posiciones(objetivo, texto)
             if len(posiciones) > 0:
-                print(f"Apariciones de '{objetivo}' (línea, palabra):")
-                for linea, pos in posiciones:
-                    print(f"- Línea {linea}, palabra {pos}")
+                print(
+                    f"Apariciones de '{objetivo}' (n.° de palabra, índice de carácter):"
+                )
+                for num_palabra, pos_caracter in posiciones:
+                    print(f"- Palabra #{num_palabra}, carácter {pos_caracter}")
             else:
                 print(f"La palabra '{objetivo}' no se encontró en el texto.")
 
         elif opcion == "5":
             desplazamiento = int(
-                input("Desplazamiento (positivo cifra, negativo descifra): ")
+                input("Desplazamiento: ")
             )
             cifrado = cifrado_cesar(texto, desplazamiento)
             print("\nResultado del cifrado:\n")
@@ -89,6 +96,24 @@ def main():
             ofrecer_guardado(nuevo_texto)
 
         elif opcion == "7":
+            estadisticas = estadisticas_puntuacion(texto)
+            hay_signos = False
+            print("Signos de puntuación encontrados:")
+            for signo, cantidad in estadisticas.items():
+                if cantidad > 0:
+                    print(f"- '{signo}': {cantidad}")
+                    hay_signos = True
+            if not hay_signos:
+                print("No se encontraron signos de puntuación.")
+
+        elif opcion == "8":
+            numeros = extraer_numeros(texto)
+            if len(numeros) > 0:
+                print("Números encontrados:", numeros)
+            else:
+                print("No se encontraron números en el texto.")
+
+        elif opcion == "9":
             print("Saliendo del procesador de texto.")
             break
 
