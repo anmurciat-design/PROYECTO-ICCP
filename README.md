@@ -22,4 +22,6 @@ El programa cuenta con un menú interactivo que permite ejecutar las siguientes 
 ├── texto_prueba.txt    # Archivo de texto de ejemplo para pruebas
 └── README.md           # Documentación del repositorio
 
+#Para ejecutar el programa ejecutar el archivo main 
+
 
