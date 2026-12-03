@@ -2,10 +2,12 @@
 # 2. Extraccion de palabras.
 # 3. Frecuencia de palabras.
 # 4. Deteccion de palindromos.
-# 5. Busqueda de anagramas.
-# 6. Busqueda de posiciones.
-# 7. Estadisticas de signos de puntuacion.
-# 8. Extraccion de numeros.
+# 5 Encontrar palíndomos
+# 6. Comprobar anagramas.
+# 7. Encontrar anagramas
+# 8. Busqueda de posiciones.
+# 9. Estadisticas de signos de puntuacion.
+# 10. Extraccion de numeros.
 
 # FUNCION 1: NORMALIZAR PALABRAS
 # Convierte las letras a minusculas y elimina tildes.
